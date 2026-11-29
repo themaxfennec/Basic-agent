@@ -1,0 +1,8 @@
+langgraph
+wikipedia
+langchain
+langchain-google-genai
+langchain-anthropic
+langchain-openai
+langchain-chroma
+python-nmap
