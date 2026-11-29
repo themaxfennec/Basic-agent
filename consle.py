@@ -3,11 +3,19 @@ from tools import exit
 
 def run():
     while True:
+        his=[]
+
         user = input("user: ")
+
+        #saves chat history
         if user.lower() == "exit":
-            exit(prompt)
+            exit(his)
             break
-        prompt({"messages": [{"role": "user", "content": user}]})
+
+        chat={"messages": [{"role": "user", "content": user}]}
+        his.append(chat)
+        
+        prompt(chat)
 
 if __name__=="__main__":
     run()
