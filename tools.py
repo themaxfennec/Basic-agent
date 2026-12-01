@@ -13,12 +13,16 @@ def get_weather(location: str) -> str:
     response.raise_for_status()
     return response.text
 
-@tool('read_from_file', return_direct=True, description="Read the contents of a file")
-def read_from_file(filename:str):
+@tool('read_from_file', description="Read the contents of a file")
+def read_from_file(filename:str)->str:
     # open and close + read from file
 
-    with open(filename, 'r', encoding='utf-8') as f:
-        return f.read()
+    try:
+        with open(filename, 'r', encoding='utf-8') as f:
+            return f.read()
+    except Exception as e:
+        return f"Error writing file: {e}"
+    
 
 @tool('write_to_file', description="Write content to a file or writes a new file with text")
 def write_to_file(filename:str, content:str):
@@ -36,9 +40,13 @@ def write_to_file(filename:str, content:str):
 def find_file (filename, root="."):
     # search for a file in the given root directory and its subdirectories
 
-    for path in Path(root).rglob(filename):
-        if path.is_file():
-            return path
+    try:
+        for path in Path(root).rglob(filename):
+            if path.is_file():
+                return path
+
+    except Exception as e:
+        return f"Error writing file: {e}"
 
 
 

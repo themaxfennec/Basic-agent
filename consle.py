@@ -13,8 +13,8 @@ def run():
             break
 
         chat={"messages": [{"role": "user", "content": user}]}
-        his.append(chat)
-        
+        his.append("user: " + user)
+
         prompt(chat)
 
 if __name__=="__main__":

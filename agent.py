@@ -1,5 +1,6 @@
 import tools
 from dataclasses import dataclass
+from consle import his
 
 from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
@@ -15,7 +16,7 @@ provider = model.split(":")[0]
 
 llm = init_chat_model(model) 
 
-who=""
+who="You are a helpful assistant financial assistant. Your main goal is to help the user budget and help them invest."
 
 #tools is what tools it can use
 #system message is what it is. Example you're a master writer ex.
@@ -31,14 +32,15 @@ class Context:
 agent = create_agent(
     model=llm,
     #the tools can be change
-    tools=[ tools.get_weather, tools.write_to_file],
+    tools=[ tools.get_weather, tools.write_to_file, tools.read_from_file],
     system_prompt=who,
     checkpointer=checkpoint
     )
 config = {"configurable": {"thread_id": "1"}}
 
 
-
 def prompt(conversation):
     response=agent.invoke(conversation,config)
-    print(response["messages"][-1].content)
+    #for the way I'm doing the chat it needs this to out put response from dic
+    print(response["messages"][-1].text)
+    his.append("assistant: " + response["messages"][-1].text)
