@@ -1,5 +1,5 @@
 from pathlib import Path
-
+import nmap
 
 import requests
 from langchain.tools import tool
@@ -48,26 +48,3 @@ def find_file (filename, root="."):
     except Exception as e:
         return f"Error writing file: {e}"
 
-
-
-def exit(content):
-    #when exiting the program, write the conversation history to a file
-    #need to add mutliple conversations
-    #example con1, con2
-
-    #variables
-    x=1
-    history_dir = Path("his")
-
-    #checks if the conversation exists
-
-    while (history_dir / f"conversation_{x}.txt").exists():
-        x += 1
-
-    filename = history_dir / f"conversation_{x}.txt"
-    
-    #writes the conversation to the new file
-
-    with open(filename, 'w') as f:
-        for line in content:
-            f.write(str(line) + '\n')

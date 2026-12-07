@@ -1,5 +1,4 @@
 from agent import prompt
-from tools import exit
 
 def run():
     while True:
@@ -9,11 +8,10 @@ def run():
 
         #saves chat history
         if user.lower() == "exit":
-            exit(his)
             break
 
-        chat={"messages": [{"role": "user", "content": user}]}
         his.append("user: " + user)
+        chat={"messages": [{"role": "user", "content": user}]}
 
         prompt(chat)
 
